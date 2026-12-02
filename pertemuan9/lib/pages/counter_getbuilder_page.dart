@@ -6,17 +6,11 @@ import '../widgets/counter_buttons.dart';
 import '../widgets/counter_display.dart';
 import 'counter_obx_page.dart';
 
-/// Halaman Counter versi kedua menggunakan `GetBuilder` (Simple State Management).
-///
-/// Perbedaan Obx dan GetBuilder:
-/// - Obx menggunakan reactive variable `.obs` dan memperbarui UI secara otomatis.
-/// - GetBuilder menggunakan `update()` yang dipanggil secara manual dari controller.
 class CounterGetBuilderPage extends StatelessWidget {
   const CounterGetBuilderPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // Memastikan CounterController sudah terdaftar di GetX dependency container.
     final CounterController controller = Get.put(CounterController());
 
     return Scaffold(
@@ -37,7 +31,6 @@ class CounterGetBuilderPage extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              // Kartu penjelasan metode state management GetBuilder
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(16),
@@ -73,7 +66,6 @@ class CounterGetBuilderPage extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 32),
-              // UI hanya diperbarui melalui mekanisme GetBuilder saat update() dipanggil.
               GetBuilder<CounterController>(
                 builder: (ctrl) => CounterDisplay(counter: ctrl.counter.value),
               ),
