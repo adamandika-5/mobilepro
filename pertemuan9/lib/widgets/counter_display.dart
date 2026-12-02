@@ -1,9 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Widget untuk menampilkan nilai counter.
-///
-/// Menerima nilai [counter] dari parent (`Obx` atau `GetBuilder`)
-/// tanpa menyimpan state internal sendiri.
 class CounterDisplay extends StatelessWidget {
   final int counter;
 
