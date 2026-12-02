@@ -1,9 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Widget untuk tombol-tombol kontrol counter: Kurang, Tambah, dan Reset.
-///
-/// Seluruh aksi diteruskan ke callback dari [CounterController]:
-/// [onAdd], [onSubtract], dan [onReset].
 class CounterButtons extends StatelessWidget {
   final VoidCallback onAdd;
   final VoidCallback onSubtract;
@@ -21,11 +17,9 @@ class CounterButtons extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        // Baris tombol Kurang dan Tambah
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // Tombol Kurang (-1)
             ElevatedButton.icon(
               onPressed: onSubtract,
               icon: const Icon(Icons.remove),
@@ -42,7 +36,6 @@ class CounterButtons extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 16),
-            // Tombol Tambah (+1)
             ElevatedButton.icon(
               onPressed: onAdd,
               icon: const Icon(Icons.add),
@@ -61,7 +54,6 @@ class CounterButtons extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 16),
-        // Tombol Reset
         OutlinedButton.icon(
           onPressed: onReset,
           icon: const Icon(Icons.refresh),
