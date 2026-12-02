@@ -1,29 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-/// Controller GetX untuk mengelola seluruh state dan logika Counter.
-///
-/// Mendukung dua mekanisme pembaruan UI pada GetX:
-/// 1. `Obx`: mendengarkan perubahan reactive variable `.obs` secara otomatis.
-/// 2. `GetBuilder`: diperbarui secara manual melalui pemanggilan `update()`.
 class CounterController extends GetxController {
-  /// Reactive variable untuk menyimpan nilai counter.
   var counter = 0.obs;
 
-  /// Menambah nilai counter sebanyak 1.
-  ///
-  /// Memanggil `update()` secara manual agar halaman `GetBuilder` ikut
-  /// diperbarui, dan memeriksa apakah nilai mencapai kelipatan 10.
   void onAdd() {
     counter.value++;
     update();
     _checkMultipleOfTen();
   }
 
-  /// Mengurangi nilai counter sebanyak 1.
-  ///
-  /// Counter tidak boleh bernilai minus: jika nilainya sudah 0,
-  /// method ini tidak akan mengurangi nilai.
   void onSubtract() {
     if (counter.value > 0) {
       counter.value--;
@@ -31,7 +17,6 @@ class CounterController extends GetxController {
     }
   }
 
-  /// Menampilkan dialog konfirmasi reset tanpa menggunakan `BuildContext`.
   void onReset() {
     Get.defaultDialog(
       title: 'Konfirmasi Reset',
@@ -41,7 +26,6 @@ class CounterController extends GetxController {
       contentPadding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
       cancel: OutlinedButton(
         onPressed: () {
-          // Tutup dialog tanpa mengubah nilai counter.
           Get.key.currentState?.pop();
         },
         style: OutlinedButton.styleFrom(
@@ -64,17 +48,11 @@ class CounterController extends GetxController {
     );
   }
 
-  /// Mengembalikan nilai counter ke 0 dan memperbarui listener `GetBuilder`.
   void _resetCounter() {
     counter.value = 0;
     update();
   }
 
-  /// Menampilkan snackbar ucapan selamat ketika counter mencapai kelipatan 10
-  /// (10, 20, 30, 40, ...).
-  ///
-  /// Dipanggil hanya saat penambahan nilai agar tidak muncul berulang kali
-  /// akibat rebuild widget, dan tidak menggunakan `BuildContext`.
   void _checkMultipleOfTen() {
     if (counter.value > 0 && counter.value % 10 == 0) {
       Get.snackbar(
