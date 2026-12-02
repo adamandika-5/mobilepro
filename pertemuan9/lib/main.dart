@@ -9,9 +9,6 @@ void main() {
   runApp(const MyApp());
 }
 
-/// Widget root aplikasi menggunakan [GetMaterialApp] agar fitur GetX
-/// seperti navigasi, `Get.snackbar()`, dan `Get.defaultDialog()` dapat
-/// berjalan tanpa memerlukan `BuildContext`.
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -32,8 +29,6 @@ class MyApp extends StatelessWidget {
   }
 }
 
-/// Halaman utama aplikasi untuk memilih dan berpindah antara
-/// Counter versi `Obx` dan Counter versi `GetBuilder`.
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
@@ -72,7 +67,6 @@ class HomePage extends StatelessWidget {
                 style: TextStyle(fontSize: 14, color: Colors.grey),
               ),
               const SizedBox(height: 32),
-              // Tombol navigasi ke Counter versi Obx
               ElevatedButton.icon(
                 onPressed: () => Get.to(() => const CounterObxPage()),
                 icon: const Icon(Icons.bolt),
@@ -91,7 +85,6 @@ class HomePage extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 16),
-              // Tombol navigasi ke Counter versi GetBuilder
               ElevatedButton.icon(
                 onPressed: () => Get.to(() => const CounterGetBuilderPage()),
                 icon: const Icon(Icons.sync),
